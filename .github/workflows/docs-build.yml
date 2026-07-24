@@ -1,0 +1,37 @@
+name: Docs Build
+
+on:
+  workflow_call:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "*.md"
+
+jobs:
+  validate-doc-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check standard section headers exist in changed docs
+        run: |
+          REQUIRED=("## Purpose" "## Change History")
+          FAILED=0
+          for f in $(git diff --name-only origin/main...HEAD -- 'docs/**/*.md'); do
+            for h in "${REQUIRED[@]}"; do
+              if ! grep -q "$h" "$f"; then
+                echo "::warning file=$f::Missing section '$h'"
+                FAILED=1
+              fi
+            done
+          done
+          exit 0
+
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for broken internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude-mail 'docs/**/*.md' '*.md'
+          fail: true

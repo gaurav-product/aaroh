@@ -1,0 +1,41 @@
+name: Deploy to Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type PRODUCTION to confirm'
+        required: true
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm intent
+        run: |
+          if [ "${{ github.event.inputs.confirm }}" != "PRODUCTION" ]; then
+            echo "Confirmation string did not match. Aborting."
+            exit 1
+          fi
+
+      - name: Regulatory gate
+        run: |
+          echo "Production deploys are blocked until Milestone M3 completes."
+          echo "See docs/legal/ch5-ch7-citation-pass-tracker.md"
+          echo "This gate is intentional. Remove it only when every Ch.5 and Ch.7"
+          echo "row reads CLEARED, and record that removal in an ADR."
+          exit 1
+
+  deploy:
+    needs: gate
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        run: echo "Unreachable until the regulatory gate above is deliberately removed"

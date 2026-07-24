@@ -1,0 +1,24 @@
+# CODEOWNERS
+# These owners are requested for review automatically on any matching PR.
+# Until the team grows past one person, @gaurav-product owns everything —
+# this file exists now so it scales without a rewrite later.
+
+# Constitutional and legal content require founder + (once engaged) legal review
+/docs/constitution/           @gaurav-product
+/docs/legal/                  @gaurav-product
+
+# AI safety and health-engine logic require founder review — highest-risk code paths
+/services/ai-orchestrator/    @gaurav-product
+/services/health-engine/      @gaurav-product
+/docs/ai/safety/               @gaurav-product
+
+# Security-sensitive services
+/services/auth-service/       @gaurav-product
+/services/payments-service/   @gaurav-product
+/infrastructure/              @gaurav-product
+
+# Clinical content
+/content/                     @gaurav-product
+
+# Default owner for everything else
+*                              @gaurav-product

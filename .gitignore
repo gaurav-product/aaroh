@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnp/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output
+dist/
+build/
+.next/
+*.egg-info/
+
+# Environment and secrets - NEVER commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# Test and coverage
+coverage/
+.coverage
+.pytest_cache/
+playwright-report/
+test-results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!*.tfvars.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Large design assets - use Git LFS instead
+*.sketch
+*.fig

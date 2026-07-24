@@ -1,0 +1,25 @@
+name: 📄 Documentation
+description: Report missing, outdated, or unclear documentation
+title: "[Docs]: "
+labels: ["type:docs", "status:needs-triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Document path
+      placeholder: "e.g. docs/engineering/handbook/03-api-design.md"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What's missing, outdated, or unclear?
+    validations:
+      required: true
+  - type: checkboxes
+    id: structure
+    attributes:
+      label: Structure check
+      options:
+        - label: This document is missing one or more sections of the standard structure (Purpose/Background/Goals/Scope/Assumptions/Decisions/References/Future Improvements/Change History)
+          required: false

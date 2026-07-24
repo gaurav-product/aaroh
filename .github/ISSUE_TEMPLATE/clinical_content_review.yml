@@ -1,0 +1,41 @@
+name: 🩺 Clinical Content Review
+description: Flag a wellness claim, recommendation, or piece of content that needs clinical/evidence review
+title: "[Clinical Review]: "
+labels: ["clinical-content", "status:needs-triage"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: The specific claim or content
+      description: Quote or link the exact claim/content in question.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where does this appear?
+      placeholder: "File path, screen name, or content-library entry ID"
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: What is the concern?
+      description: e.g. unverified claim, borderline diagnostic language, missing citation, outdated helpline number
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Suggested source (if known)
+      description: Primary source that should be cited, if you have one
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - Urgent — content is live and potentially unsafe
+        - High — should be reviewed before next release
+        - Normal — general improvement
+    validations:
+      required: true

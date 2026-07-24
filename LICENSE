@@ -1,0 +1,51 @@
+Aaroh Proprietary Source-Available License
+Version 1.0
+
+Copyright (c) 2026 Aaroh. All rights reserved.
+
+## Why This License
+
+Aaroh handles personal health information. Unlike a typical open-source
+utility, unrestricted forking or redistribution of this codebase creates
+direct risk to end users if clinical safety logic, crisis-escalation
+protocols, or data-handling code is copied into a context that has not
+undergone the same review process this repository requires (see
+`docs/legal/ch5-ch7-citation-pass-tracker.md` and
+`docs/ai/safety/safety-trigger-thresholds.md`).
+
+This license is intentionally source-available rather than fully open
+source. Select components (design system, non-clinical UI components,
+public documentation) may be re-licensed as permissively open source on
+a case-by-case basis — see `docs/product/decision-log/` for any such
+carve-outs.
+
+## Terms
+
+1. **Viewing and learning.** Anyone with repository access may read,
+   clone, and study this code for evaluation, educational, or
+   contribution purposes.
+
+2. **Contribution.** Contributions are welcome under the process defined
+   in `CONTRIBUTING.md`. By submitting a contribution, you grant Aaroh a
+   perpetual, worldwide, royalty-free license to use it.
+
+3. **No redistribution of clinical/safety logic.** Code within
+   `services/ai-orchestrator/`, `services/health-engine/`,
+   `docs/ai/safety/`, and `content/crisis-resources/` may not be copied,
+   forked, or redistributed outside this repository without prior
+   written permission from Aaroh.
+
+4. **No commercial use without permission.** You may not use this
+   software, in whole or in part, to build a competing product or
+   service without a separate written agreement.
+
+5. **No warranty.** This software is provided "as is," without warranty
+   of any kind. Aaroh explicitly disclaims any implied warranty of
+   fitness for a particular purpose, including any medical or clinical
+   purpose. Aaroh is not a substitute for professional medical advice,
+   diagnosis, or treatment.
+
+6. **Termination.** Access to this repository may be revoked at any time
+   for violation of these terms.
+
+For licensing inquiries, contact the repository owner.

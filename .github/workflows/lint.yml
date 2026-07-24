@@ -1,0 +1,47 @@
+name: Lint
+
+on:
+  workflow_call:
+  pull_request:
+
+jobs:
+  python-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lint tools
+        run: pip install ruff black
+      - name: Ruff check
+        run: ruff check services/ packages/ --output-format=github || true
+      - name: Black check
+        run: black --check services/ packages/ || true
+
+  frontend-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install dependencies
+        working-directory: apps/web
+        run: npm ci --if-present
+      - name: ESLint
+        working-directory: apps/web
+        run: npm run lint --if-present
+      - name: Prettier check
+        working-directory: apps/web
+        run: npm run format:check --if-present
+
+  markdown-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint markdown
+        uses: DavidAnson/markdownlint-cli2-action@v17
+        with:
+          globs: "docs/**/*.md,*.md"

@@ -1,0 +1,36 @@
+name: 🎨 Design QA
+description: Report a design inconsistency, accessibility issue, or deviation from the design system
+title: "[Design QA]: "
+labels: ["type:design", "area:design", "status:needs-triage"]
+body:
+  - type: input
+    id: screen
+    attributes:
+      label: Screen / component
+      placeholder: "e.g. Onboarding step 3, PractitionerCard component"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What's wrong?
+      description: Reference the design system spec it deviates from, if applicable.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Visual inconsistency (color, type, spacing)
+        - Accessibility (contrast, screen reader, tap target size)
+        - Interaction / behavior
+        - Content / copy
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+    validations:
+      required: false

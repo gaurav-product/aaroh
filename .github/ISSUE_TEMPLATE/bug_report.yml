@@ -1,0 +1,57 @@
+name: 🐛 Bug Report
+description: Report something that isn't working as expected
+title: "[Bug]: "
+labels: ["type:bug", "status:needs-triage"]
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, as precise as possible
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g. web app, staging, Chrome 128 / iOS app, v0.3.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - P0 - Blocker (data loss, security, safety-critical)
+        - P1 - High (major feature broken)
+        - P2 - Medium (partial functionality affected)
+        - P3 - Low (cosmetic, minor)
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: This bug involves incorrect health/wellness guidance being shown to a user
+          required: false
+        - label: If checked above, I have also flagged this via the Clinical Content Review template
+          required: false
