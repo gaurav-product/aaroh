@@ -4,8 +4,8 @@
 
 ### AI-Powered Personal Health Operating System
 
-[![Status](https://img.shields.io/badge/status-pre--alpha-orange)]()
-[![Constitution](https://img.shields.io/badge/constitution-v1.0-forestgreen)]()
+[![Status](https://img.shields.io/badge/status-pre--alpha-orange)](./ROADMAP.md)
+[![Constitution](https://img.shields.io/badge/constitution-v1.0-forestgreen)](./docs/constitution)
 [![License](https://img.shields.io/badge/license-proprietary-lightgrey)](./LICENSE)
 [![Regulatory Review](https://img.shields.io/badge/Ch.5%20%26%20Ch.7-pending%20legal%20review-red)](./docs/legal/ch5-ch7-citation-pass-tracker.md)
 [![Docs](https://img.shields.io/badge/docs-in--progress-blue)](./docs)
