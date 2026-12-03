@@ -23,17 +23,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Skip note
+        if: hashFiles('apps/web/package-lock.json') == ''
+        run: echo "apps/web has no package-lock.json yet - frontend lint skipped"
       - uses: actions/setup-node@v4
+        if: hashFiles('apps/web/package-lock.json') != ''
         with:
           node-version: "20"
           cache: "npm"
       - name: Install dependencies
+        if: hashFiles('apps/web/package-lock.json') != ''
         working-directory: apps/web
         run: npm ci --if-present
       - name: ESLint
+        if: hashFiles('apps/web/package-lock.json') != ''
         working-directory: apps/web
         run: npm run lint --if-present
       - name: Prettier check
+        if: hashFiles('apps/web/package-lock.json') != ''
         working-directory: apps/web
         run: npm run format:check --if-present
 
