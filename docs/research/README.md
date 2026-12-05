@@ -8,9 +8,9 @@ Hold the evidence base that makes Aaroh's recommendations "evidence-informed" ra
 | Path | Contents |
 |---|---|
 | [`yoga-therapy/`](./yoga-therapy) | Aaroh's primary differentiator. Includes Kumbhaka and scientific breathing interventions. |
-| [`behavioral-science/`](./behavioral-science) | Behaviour change models informing product design |
-| [`competitive-analysis/`](./competitive-analysis) | Teardowns of adjacent products |
-| [`user-research/`](./user-research) | Interviews, surveys, usability findings |
+| `behavioral-science/` (NOT DOCUMENTED yet) | Behaviour change models informing product design |
+| `competitive-analysis/` (NOT DOCUMENTED yet) | Teardowns of adjacent products |
+| `user-research/` (NOT DOCUMENTED yet) | Interviews, surveys, usability findings |
 
 ## Evidence standard - non-negotiable
 1. **Primary sources only.** No secondary citation of a study without reading it.

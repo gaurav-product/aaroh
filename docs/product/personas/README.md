@@ -5,7 +5,7 @@
 Who Aaroh is for, grounded in evidence.
 
 ## Hard rule
-**A persona without research behind it is a guess wearing a name.** Every persona here cites specific findings in [`docs/research/user-research/`](../../research/user-research). Personas invented from intuition are worse than no personas, because they launder assumptions into apparent fact and then get quoted in PRDs as though they were data.
+**A persona without research behind it is a guess wearing a name.** Every persona here cites specific findings in `docs/research/user-research/` (NOT DOCUMENTED yet - personas stay HYPOTHESIS until it exists). Personas invented from intuition are worse than no personas, because they launder assumptions into apparent fact and then get quoted in PRDs as though they were data.
 
 ## Status
 None written. Blocked on user research, which has not been conducted — the backlogs note the absence of real users on prototypes as a known gap.
