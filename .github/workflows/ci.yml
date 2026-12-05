@@ -56,6 +56,12 @@ jobs:
     uses: ./.github/workflows/docs-build.yml
 
   security-scan:
+    # The called workflow's CodeQL job asks for these; a caller must grant at least as much,
+    # or GitHub refuses to start the whole CI run (startup_failure).
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
     uses: ./.github/workflows/security-scan.yml
 
   ci-status:
